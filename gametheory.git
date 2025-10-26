@@ -1,0 +1,42 @@
+import random
+
+Initial belief: opponent cooperates with 0.5 probability
+
+belief = 0.5
+
+history = []
+
+def bayesian_update(history):
+
+    if not history:
+
+        return 0.5
+
+    coop = history.count('C')
+
+    total = len(history)
+
+    return coop / total
+
+def choose_action(belief):
+
+    return 'C' if belief > 0.6 else 'D'
+
+def simulate_opponent():
+
+    return 'C' if random.random() < 0.7 else 'D'  # Opponent strategy
+
+Simulate 10 rounds
+
+for i in range(10):
+
+    opponentmove = simulateopponent()
+
+    history.append(opponent_move)
+
+    belief = bayesian_update(history)
+
+    aimove = chooseaction(belief)
+
+    print(f"Round {i+1}: AI -> {aimove}, Opponent -> {opponentmove}, Belief -> {belief:.2f}"
+
